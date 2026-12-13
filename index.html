@@ -1,28 +1,123 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fbf8f2">
-<title>DANI INVITATION STUDIO</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f2">
+  <title>DANI INVITATION STUDIO</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand">DANI INVITATION STUDIO</div><nav><a href="#templates">Template</a><a href="#editor">Editor</a></nav></header>
-<section class="hero"><p class="gold">DIGITAL WEDDING INVITATION</p><h1>Rayakan Kisah Cinta dengan <em>Istimewa.</em></h1><p>Buat undangan pernikahan digital yang elegan, interaktif, dan mudah dibagikan.</p><a class="button" href="#templates">Jelajahi Desain</a></section>
-<section id="templates"><h2>Pilih Desain Undangan</h2><div class="templates" id="templateGrid"></div></section>
-<section id="editor"><h2>Editor Undangan</h2><div class="editor">
-<div class="form"><label>Nama mempelai pria</label><input id="name1" value="Andi" maxlength="40">
-<label>Nama mempelai wanita</label><input id="name2" value="Sarah" maxlength="40">
-<label>Tanggal pernikahan</label><input id="date" type="date">
-<label>Waktu acara</label><input id="time" value="10.00 WIB">
-<label>Lokasi</label><input id="place" value="Jakarta">
-<label>Foto pasangan</label><input id="photo" type="file" accept="image/*">
-<label>Pesan undangan</label><textarea id="message">Dengan penuh rasa syukur, kami mengundang Anda ke hari bahagia kami.</textarea>
-<label>Gaya desain</label><select id="theme"><option value="gold">Eternal Gold</option><option value="white">Pure White</option><option value="sage">Garden Romance</option><option value="black">Royal Black</option><option value="blush">Blush Romance</option><option value="nusantara">Nusantara</option></select>
-<button class="button" id="previewButton">Buka Undangan</button><button class="button secondary" id="shareButton">Bagikan Preview</button></div>
-<div class="preview" id="invitation"><p>THE WEDDING OF</p><div id="photoPreview">♡</div><h2 id="couple">Andi &amp; Sarah</h2><p id="datePreview">Tanggal Pernikahan</p><p id="messagePreview">Dengan penuh rasa syukur</p><p id="placePreview">Jakarta</p></div>
-</div></section>
-<div id="envelopeScreen" class="overlay"><div class="envelope" id="envelope"><div class="letter"><p>THE WEDDING OF</p><h2 id="envelopeNames">Andi &amp; Sarah</h2><p>Ketuk amplop untuk membuka</p></div><div class="flap"></div></div><button class="button secondary" id="closeButton">Tutup</button></div>
-<footer><h3>DANI INVITATION STUDIO</h3><p>Your Story, Beautifully Invited.</p></footer>
-<script src="script.js"></script>
-</body></html>
+  <header>
+    <div class="brand">DANI INVITATION STUDIO</div>
+    <nav>
+      <a href="#templates">Template</a>
+      <a href="#editor">Editor</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="gold">DIGITAL WEDDING INVITATION</p>
+    <h1>Rayakan Kisah Cinta dengan <em>Istimewa.</em></h1>
+    <p>Buat undangan pernikahan digital yang elegan, interaktif, dan mudah dibagikan.</p>
+    <a class="button" href="#templates">Jelajahi Desain</a>
+  </section>
+
+  <section id="templates">
+    <h2>Pilih Desain Undangan</h2>
+    <div class="templates" id="templateGrid"></div>
+  </section>
+
+  <section id="editor">
+    <h2>Editor Undangan</h2>
+    <div class="editor">
+      <div class="form">
+        <label>Nama mempelai pria</label>
+        <input id="name1" value="Andi" maxlength="40">
+
+        <label>Nama mempelai wanita</label>
+        <input id="name2" value="Sarah" maxlength="40">
+
+        <label>Tanggal pernikahan</label>
+        <input id="date" type="date">
+
+        <label>Waktu acara</label>
+        <input id="time" value="10.00 WIB">
+
+        <label>Lokasi</label>
+        <input id="place" value="Jakarta">
+
+        <label>Foto pasangan</label>
+        <input id="photo" type="file" accept="image/*">
+
+        <label>Pesan undangan</label>
+        <textarea id="message">Dengan penuh rasa syukur, kami mengundang Anda ke hari bahagia kami.</textarea>
+
+        <label>Gaya desain</label>
+        <select id="theme">
+          <option value="gold">Eternal Gold</option>
+          <option value="white">Pure White</option>
+          <option value="sage">Garden Romance</option>
+          <option value="black">Royal Black</option>
+          <option value="blush">Blush Romance</option>
+          <option value="nusantara">Nusantara</option>
+        </select>
+
+        <button class="button" id="previewButton">Buka Undangan</button>
+        <button class="button secondary" id="shareButton">Bagikan Preview</button>
+        <button class="button secondary danger" id="resetButton" type="button">Reset Data</button>
+      </div>
+
+      <div class="preview-column">
+        <div class="preview" id="invitation">
+          <p>THE WEDDING OF</p>
+          <div id="photoPreview">♡</div>
+          <h2 id="couple">Andi &amp; Sarah</h2>
+          <p id="datePreview">Tanggal Pernikahan</p>
+          <p id="messagePreview">Dengan penuh rasa syukur</p>
+          <p id="placePreview">Jakarta</p>
+        </div>
+
+        <div class="rsvp-card" id="rsvp">
+          <h3>Konfirmasi Kehadiran &amp; Ucapan</h3>
+          <form id="rsvpForm" class="rsvp-form">
+            <input id="guestName" placeholder="Nama lengkap Anda" maxlength="50" required>
+            <select id="guestStatus">
+              <option value="Hadir">Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+              <option value="Berhalangan">Berhalangan Hadir</option>
+            </select>
+            <textarea id="guestWish" placeholder="Tulis doa & ucapan untuk kedua mempelai..." maxlength="240" required></textarea>
+            <button class="button" type="submit">Kirim Ucapan</button>
+          </form>
+          <div class="wishes-header">
+            <span>Ucapan Tamu</span>
+            <span id="wishCount">0 ucapan</span>
+          </div>
+          <div id="wishList" class="wish-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="envelopeScreen" class="overlay">
+    <div class="envelope" id="envelope">
+      <div class="letter">
+        <p>THE WEDDING OF</p>
+        <h2 id="envelopeNames">Andi &amp; Sarah</h2>
+        <p id="envelopeDate">Ketuk amplop untuk membuka</p>
+      </div>
+      <div class="flap"></div>
+    </div>
+    <button class="button secondary" id="closeButton">Tutup</button>
+  </div>
+
+  <footer>
+    <h3>DANI INVITATION STUDIO</h3>
+    <p>Your Story, Beautifully Invited.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
